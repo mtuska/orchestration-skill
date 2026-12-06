@@ -54,8 +54,8 @@ of error, required tools, acceptance checks, current quota and reset timing, ben
 and observed outcomes. Choose an economical model likely to succeed, considering retries, review
 and repair costs. Do not equate API prices with subscription-quota consumption.
 
-Prefer Sonnet, Terra, Grok and Gemini Flash or Hydrogen as starting candidates for delegated
-work. This is an unordered preference, not a fixed assignment or mandatory first attempt. Choose among their
+Prefer Sonnet, Terra, Grok and Gemini Hydrogen as starting candidates for delegated work. This
+is an unordered preference, not a fixed assignment or mandatory first attempt. Choose among their
 available versions and effort levels using task fit, quota, benchmark evidence and prior outcomes.
 Use another model when its capabilities, efficiency or available capacity better fit the work;
 move to a stronger model when the unresolved reasoning or consequences justify it. Do not cycle

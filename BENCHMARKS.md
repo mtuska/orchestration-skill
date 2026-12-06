@@ -150,8 +150,8 @@ tables above before relying on these, and do not compare across rows that use di
 | GPT-6.1 Sol | 2026-09-29 | DeepSWE v1.1 75.2 at high (one source) vs 71.9 at max (another); unresolved. |
 | GPT-6.1 Astra | n/a | Cancelled before release (reported 2026-09-28, alignment concerns). Not a routing option. |
 | Gemini 4 Carbon | before 2026-11-09 | AA Intelligence Index v5.0 59 (ranked first when reported). FrontierSWE v2 61.2 (Fable 5.2: 69.9). Positioned as Google's flagship for the hardest reasoning. |
-| Gemini 4 Neon | 2026-11-18 | Balanced default; reportedly replaces Argon on Pro plans. No reliable benchmark figure found. |
-| Gemini 4 Hydrogen | 2026-11-12 | Cheapest Gemini 4 model, positioned against 3.8 Flash. No reliable benchmark figure found. |
+| Gemini 4 Neon | 2026-11-18 | Balanced default. Argon is no longer offered in `agy` (2026-12-06). No reliable benchmark figure found. |
+| Gemini 4 Hydrogen | 2026-11-12 | Cheapest Gemini 4 model; replaces 3.8 Flash, which `agy` no longer offers (2026-12-06). No reliable benchmark figure found. Local: two read-only audits (medium, high) succeeded and the checked finding was real; see `vendors/gemini.md`. |
 | Grok 4.8 | not released | As of early December, xAI still lists Grok 4.7 as newest; a Cursor listing is rumoured, unconfirmed. |
 
 API prices per million input/output tokens (separate from capability; not a subscription-quota

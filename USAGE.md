@@ -76,11 +76,11 @@ rather than assuming the shape:
 | ChatGPT Plus / Pro / Pro Lite (standard) | a single 7-day window, or a 5-hour primary plus a weekly secondary, depending on plan; sometimes extra per-model buckets; a credits balance used after the windows run out; occasional free "full reset" credits |
 | ChatGPT Business with credits | no 5-hour or weekly window, only a monthly individual limit |
 | Cursor account | included plan usage shown by the CLI's `/usage` screen, with the plan's monthly or weekly label and reset date; the exact reset time is not exposed by that screen |
-| Google account in `agy` | per model group: "Gemini Models" (Flash and Pro, shared) with a weekly and a 5-hour window; "Claude and GPT models" with the same pair; and, on paid Pro plans, a separate weekly "Gemini 4 Argon" window (on Ultra it is part of the larger Gemini bucket) |
+| Google account in `agy` | per model group: "Gemini Models" (Flash and Pro, shared) with a weekly and a 5-hour window; "Claude and GPT models" with the same pair; and, on paid Pro plans, a separate weekly window for the flagship (seen as "Gemini 4 Argon" before Argon was retired; not yet observed for Carbon) |
 
-Gemini's level is set by the "Gemini Models" group only. The Argon group is reported like a Codex
-per-model bucket: it adds a note when yellow or red, so check notes before routing to Argon (or
-Carbon, if `agy` shows a bucket for it; not yet observed). The
+Gemini's level is set by the "Gemini Models" group only. A flagship group (Argon formerly;
+Carbon if `agy` shows one) is reported like a Codex per-model bucket: it adds a note when yellow
+or red, so check notes before routing to the flagship. The
 "Claude and GPT models" group is Anthropic and OpenAI models served through `agy`; it is reported
 and never sets any level. `agy` reports remaining fractions, which the script turns into percent
 used. A Google Cloud project or API-key sign-in has no such groups, and the vendor then reads as

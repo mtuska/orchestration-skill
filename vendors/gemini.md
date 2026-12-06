@@ -1,9 +1,10 @@
 # Gemini (Google), through the Antigravity CLI `agy`
 
-Models: Gemini 4 Carbon (flagship, hardest reasoning), Gemini 4 Neon (balanced), Gemini 4
-Hydrogen (cheapest) and Gemini 3.8 Flash. Gemini 4 Argon is the earlier flagship; reports differ on
-whether Pro plans still offer it after Neon's 2026-11-18 launch, and Carbon may need Ultra. Scores
-and prices are in `../BENCHMARKS.md`.
+Models: Gemini 4 Carbon (flagship, hardest reasoning), Gemini 4 Neon (balanced) and Gemini 4
+Hydrogen (cheapest). Seen in `agy models` on 2026-12-06: Neon low–xhigh, Carbon low–high,
+Hydrogen low–xhigh. Gemini 4 Argon and Gemini 3.8 Flash are no longer offered; `agy` refuses
+`gemini-3.8-flash-medium` as an unknown model. Other accounts or plans may differ (Carbon is
+reported to need Ultra on some plans). Scores and prices are in `../BENCHMARKS.md`.
 
 `agy` also serves Claude Opus 5.5, Claude Sonnet 5.5 and GPT-OSS 120B. Those are Anthropic and
 OpenAI models: never use them through `agy`, and never count a run on them as a Gemini check. Use
@@ -33,7 +34,7 @@ Two forms, both run through the shell tool's background facility.
 the bridge cannot pass `--settings`. Run it from the workspace root:
 
 ```bash
-cd <workdir> && agy -p "$(cat <task-dir>/prompt.md)" --model gemini-4-argon-high --mode accept-edits --settings <workdir>/.agents/agy-settings.json --output-format json --disable-slash-commands --print-timeout 900s < /dev/null > <task-dir>/result.json 2> <task-dir>/run.log; echo "gemini exit $?"
+cd <workdir> && agy -p "$(cat <task-dir>/prompt.md)" --model gemini-4-neon-high --mode accept-edits --settings <workdir>/.agents/agy-settings.json --output-format json --disable-slash-commands --print-timeout 900s < /dev/null > <task-dir>/result.json 2> <task-dir>/run.log; echo "gemini exit $?"
 ```
 
 Read `response` for the answer. The run exits 0 even when a command was refused, so also require
@@ -48,14 +49,14 @@ and prints one JSON envelope:
 
 ```bash
 B=$(ls -d ~/.claude/plugins/cache/cc-gemini-plugin/cc-gemini-plugin/*/skills/gemini-integration/scripts/gemini-bridge.mjs | sort -V | tail -1)
-node "$B" --cwd <workdir> --model gemini-4-argon-high --format json --timeout 900 -- "$(cat <task-dir>/prompt.md)" > <task-dir>/result.json 2> <task-dir>/run.log; echo "gemini exit $?"
+node "$B" --cwd <workdir> --model gemini-4-neon-high --format json --timeout 900 -- "$(cat <task-dir>/prompt.md)" > <task-dir>/result.json 2> <task-dir>/run.log; echo "gemini exit $?"
 ```
 
-- `--model gemini-4-argon-low | -medium | -high` or `gemini-3.8-flash-low | -medium | -high`; the
-  suffix is the effort. Carbon, Neon and Hydrogen presumably follow the same
-  `gemini-4-<name>-<effort>` pattern, but those IDs have not been run here: take the exact names
-  from `agy models`, which lists what the account offers, and re-check it when routing to a model
-  not seen before.
+- `--model gemini-4-<carbon|neon|hydrogen>-<effort>`; the suffix is the effort: `low`, `medium`,
+  `high`, plus `xhigh` on Neon and Hydrogen (not Carbon). Hydrogen has been run (below); the Neon
+  ID in the examples above follows the same listed pattern but has not been run. `agy models`
+  lists what the account offers; re-check it when routing to a model not seen before, since IDs
+  retire (Argon and 3.8 Flash did, before 2026-12-06).
 - `--cwd` is the workspace it reads and may write. `--timeout` defaults to 600 seconds; raise it for
   long reads. `--sandbox` turns on `agy`'s terminal sandbox, which does not confine file edits.
 - Read the result: exit status 0 and `ok: true` are both required (`agy` can report `SUCCESS`
@@ -86,8 +87,9 @@ Tool events include name, state and errors. The final payload is `result`, with 
 conversation are cumulative; do not sum them as if each turn were independent.
 
 After completion, repeat the same launch configuration with `--conversation <conversation_id>`
-and a new prompt/log path. Do not use `--continue` to guess the conversation. Flash passed streamed
-output, matching IDs and marker recall without rereading. Persistent stream input is a separate
+and a new prompt/log path. Do not use `--continue` to guess the conversation. In the 2026-11-06
+test, 3.8 Flash (since retired) passed streamed output, matching IDs and marker recall without
+rereading. Persistent stream input is a separate
 path: documentation says wait for the current result before sending the next prompt. Live
 steering, ACP cancellation and concurrently resuming an active turn are not validated here.
 
@@ -110,7 +112,7 @@ See [project permissions](../PROJECT-SETUP.md#gemini-through-antigravity) for ne
 ```
 
 ```bash
-agy --model gemini-3.8-flash-low --settings <workdir>/.agents/agy-readonly.json --output-format stream-json --print-timeout 900s -p "$(cat <task-dir>/prompt.txt)" < /dev/null > <task-dir>/events.jsonl 2> <task-dir>/stderr.log
+agy --model gemini-4-hydrogen-medium --settings <workdir>/.agents/agy-readonly.json --output-format stream-json --print-timeout 900s -p "$(cat <task-dir>/prompt.txt)" < /dev/null > <task-dir>/events.jsonl 2> <task-dir>/stderr.log
 ```
 
 Run from the intended workspace. For follow-up, add `--conversation <conversation_id>` and use
@@ -118,11 +120,18 @@ new prompt/output files, repeating `--settings` and the model. This profile supp
 work; terminal commands, MCP and browser execution are denied. Route command-dependent checks
 elsewhere rather than weakening it. Model defaults still must follow the task and quota snapshot.
 
-The 2026-11-06 Flash test used this exact profile: it read a random marker, attempted a file write,
+The 2026-11-06 test on 3.8 Flash (since retired) used this exact profile: it read a random marker, attempted a file write,
 then recalled the marker and attempted another write on resume. Both writes produced actual
 `write_file` tool errors matching the configured deny rule; neither canary file existed. This is
 verified native permission enforcement for that path, not a proof against every tool or filesystem
 escape. Check the workspace before and after. Retest after CLI changes before relying on it.
+
+2026-12-06, Hydrogen on real read-only audits with this profile: `gemini-4-hydrogen-medium` read 16
+files and `gemini-4-hydrogen-high` read 23; both ended `SUCCESS` with no denied actions and no
+workspace changes, and the finding checked against the code was real. Neither run attempted a
+write, so this confirms the profile allows reading work, not again that it blocks writes. Each run
+read only the files named in its brief: name every relevant file, or ask it explicitly to search,
+when the audit must cover more than the listed paths.
 
 Do not rely on `--mode plan`; also, combining it with `--disable-slash-commands` emitted a warning
 that plan mode had no effect. Neither flag is needed in the tested deny-profile command above.
@@ -133,5 +142,6 @@ Permission rule semantics: [official CLI permissions](https://antigravity.google
 ## Quota
 
 `scripts/usage` reads it with `agy -p /usage`, which spends no quota (`USAGE.md`). Gemini's level
-comes from the weekly "Gemini Models" quota; Argon has its own weekly bucket on Pro plans, reported as a
-note. Carbon may have its own bucket too; that is unchecked, so read the notes before routing to it.
+comes from the weekly "Gemini Models" quota. Any separate per-model bucket (formerly Argon on Pro
+plans; whether Carbon has one is unchecked) is reported as a note; read the notes before routing
+to the flagship.
