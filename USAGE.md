@@ -79,7 +79,8 @@ rather than assuming the shape:
 | Google account in `agy` | per model group: "Gemini Models" (Flash and Pro, shared) with a weekly and a 5-hour window; "Claude and GPT models" with the same pair; and, on paid Pro plans, a separate weekly "Gemini 4 Argon" window (on Ultra it is part of the larger Gemini bucket) |
 
 Gemini's level is set by the "Gemini Models" group only. The Argon group is reported like a Codex
-per-model bucket: it adds a note when yellow or red, so check notes before routing to Argon. The
+per-model bucket: it adds a note when yellow or red, so check notes before routing to Argon (or
+Carbon, if `agy` shows a bucket for it; not yet observed). The
 "Claude and GPT models" group is Anthropic and OpenAI models served through `agy`; it is reported
 and never sets any level. `agy` reports remaining fractions, which the script turns into percent
 used. A Google Cloud project or API-key sign-in has no such groups, and the vendor then reads as

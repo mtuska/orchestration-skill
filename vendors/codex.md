@@ -1,6 +1,8 @@
 # Codex (OpenAI)
 
-Models: GPT-6 Astra, GPT-6 Sol, GPT-6 Luna. Scores and prices are in `../BENCHMARKS.md`.
+Models: GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna; GPT-6 Astra and GPT-6.1 Sol remain
+in the catalog. GPT-6.1 Astra was cancelled and never shipped. Scores and prices are in
+`../BENCHMARKS.md`.
 
 ## What it can do in this harness
 
@@ -15,10 +17,13 @@ The CLI, run through the shell tool's own background facility (the command itsel
 background anything or notify you; the harness does):
 
 ```bash
-codex exec --skip-git-repo-check -m gpt-6-sol -s workspace-write -C <workdir> -o <task-dir>/last-message.md "$(cat <task-dir>/prompt.md)" < /dev/null > <task-dir>/run.log 2>&1; echo "codex exit $?"
+codex exec --skip-git-repo-check -m gpt-6.2-sol -s workspace-write -C <workdir> -o <task-dir>/last-message.md "$(cat <task-dir>/prompt.md)" < /dev/null > <task-dir>/run.log 2>&1; echo "codex exit $?"
 ```
 
-- `-m gpt-6-astra | gpt-6-sol | gpt-6-luna`.
+- `-m gpt-6.2-astra | gpt-6.2-sol | gpt-6.1-terra | gpt-6-luna` (older: `gpt-6-astra`,
+  `gpt-6.1-sol`). The 6.2 models need a recent CLI (reported as 0.169–0.171 or later); `/model`
+  in the installed CLI shows what the account offers. Re-check before routing to a model not seen
+  before. The 6.2 IDs come from secondary sources (2026-12-06) and have not been run here.
 - Project configuration is loaded only for trusted projects; verify it was applied. The parent
   may add the exact current project trust entry to Codex's user config under the
   [trust exception](../PROJECT-SETUP.md#codex-project-trust-exception); do not broaden global permissions.

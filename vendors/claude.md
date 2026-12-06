@@ -1,6 +1,7 @@
 # Claude (Anthropic)
 
-Models: Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5. Scores and prices are in `../BENCHMARKS.md`.
+Models: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 (Fable 5.1 is still served but superseded by
+5.2, which is cheaper). Scores and prices are in `../BENCHMARKS.md`.
 
 ## What it can do in this harness
 

@@ -1,6 +1,6 @@
 # Model benchmarks
 
-Updated 2026-11-09; source dates below. Compare within the same source, benchmark version and effort level.
+Updated 2026-12-06 (new releases section below); other sections as dated. Compare within the same source, benchmark version and effort level.
 Scores guide model selection; they do not prove local task success. Repeated results across
 sources are not independent evidence. `—` means unavailable or unverified in this snapshot.
 
@@ -134,6 +134,36 @@ not independent confirmation. Composer 2.5 was absent from the fetched data.
 | Grok 4.7 | 45.9 | 41.6 | 34.9 | 33.1 |
 | Grok 4.6 | 44.3 | 46.3 | 32.6 | 34.0 |
 | Composer 2.5 | — | — | — | — |
+
+## New releases since 2026-11-09 (looked up 2026-12-06)
+
+Web-search summaries only: the primary pages (openai.com, Google's blog, Anthropic's post) could
+not be fetched from the lookup session, so every figure here is secondary unless marked vendor-
+reported, and none has been run locally. The sources disagree in places. Refresh the per-source
+tables above before relying on these, and do not compare across rows that use different benchmarks.
+
+| Model | Released | Figures (source quality) |
+|---|---|---|
+| Claude Fable 5.2 | 2026-11-09 | SWE-bench Pro 93.0 vs Opus 5.5 89.9 and Fable 5.1 81.2 (Anthropic, provider-run; not Scale's standardized run). Terminal-Bench 4.0 67.6 vs Opus 5.5 66.4 at xhigh; Anthropic calls the gap within noise (SE about 1.8 / 2.6). Vals: 65.15, tied with Opus 5.5. Terminal-Bench-Science 0.1: 74.6. |
+| GPT-6.2 Astra | 2026-11-17 | AA Intelligence Index 62. OpenAI: GDPval v2 +6.2 pts over GPT-6 Astra with 22% fewer output tokens; Terminal-Bench-Science 0.1 record, +9 pts over GPT-6 Astra at under 1/3 the cost. AA Coding Agent Index flat against GPT-6 Astra. AA-Omniscience hallucination 59% at max. No DeepSWE or Terminal-Bench 4.0 figure found. |
+| GPT-6.2 Sol | 2026-11-17 | AA Intelligence Index 57. OpenAI: FrontierCode 2.0 within 0.5 pt of 6.2 Astra at about 1/5 the cost (both max). AA Coding Agent Index **3 pts below GPT-6.1 Sol**, driven by a 14-pt drop on SWE-Atlas-QnA-AA; for repository question-answering, do not assume 6.2 Sol beats 6.1 Sol. |
+| GPT-6.1 Sol | 2026-09-29 | DeepSWE v1.1 75.2 at high (one source) vs 71.9 at max (another); unresolved. |
+| GPT-6.1 Astra | n/a | Cancelled before release (reported 2026-09-28, alignment concerns). Not a routing option. |
+| Gemini 4 Carbon | before 2026-11-09 | AA Intelligence Index v5.0 59 (ranked first when reported). FrontierSWE v2 61.2 (Fable 5.2: 69.9). Positioned as Google's flagship for the hardest reasoning. |
+| Gemini 4 Neon | 2026-11-18 | Balanced default; reportedly replaces Argon on Pro plans. No reliable benchmark figure found. |
+| Gemini 4 Hydrogen | 2026-11-12 | Cheapest Gemini 4 model, positioned against 3.8 Flash. No reliable benchmark figure found. |
+| Grok 4.8 | not released | As of early December, xAI still lists Grok 4.7 as newest; a Cursor listing is rumoured, unconfirmed. |
+
+API prices per million input/output tokens (separate from capability; not a subscription-quota
+multiplier):
+
+| Model | Price | Note |
+|---|---|---|
+| Claude Fable 5.2 | $8 / $40 | Down from Fable 5.1's $10 / $50 (Anthropic model table, 2026-11-03) |
+| Gemini 4 Carbon, Gemini 4 Argon | $4 / $20 | From 2026-12-01 (was $2 / $10); secondary |
+| Gemini 4 Neon | $3 / $15 | Secondary |
+| Gemini 4 Hydrogen | $1.50 / $7.50 | Batch/Flex half price; secondary |
+| GPT-6.2 Astra, GPT-6.2 Sol | not found | Check OpenAI's model pages |
 
 Keep this file to one table per source. Add models to the relevant table, retain dates and effort,
 and refresh sources before changing routing. Detailed historical scores, pricing and caveats are
